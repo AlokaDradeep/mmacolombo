@@ -82,7 +82,24 @@
             $('.navbar .dropdown > .nav-link').addClass('active');
         }
 
-        $('#navbarCollapse')
+        var menu = document.getElementById('navbarCollapse');
+        var menuToggle = document.querySelector('[data-bs-target="#navbarCollapse"]');
+        var mobileLayout = window.matchMedia('(max-width: 991.98px)');
+
+        document.addEventListener('click', function (event) {
+            if (!mobileLayout.matches || !menu.classList.contains('show') ||
+                menu.contains(event.target) || menuToggle.contains(event.target)) return;
+
+            // Dismiss the menu before the tap can activate the page behind it.
+            event.preventDefault();
+            event.stopPropagation();
+            if (menu.contains(document.activeElement)) {
+                menuToggle.focus({ preventScroll: true });
+            }
+            window.bootstrap.Collapse.getInstance(menu).hide();
+        }, true);
+
+        $(menu)
             .on('show.bs.collapse', function () {
                 lockMobilePageScroll();
                 $('.navbar-toggler').attr('aria-expanded', 'true');
