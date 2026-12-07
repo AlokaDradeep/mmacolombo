@@ -7355,9 +7355,97 @@ body.home-page .faq-section .faq-card .accordion-body {
 
 .navbar-light .site-brand__name {
   min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+@media (max-width: 359.98px) {
+  .navbar-light .site-brand {
+    gap: 0.5rem;
+  }
+
+  .navbar-light .site-brand__name {
+    letter-spacing: 0.02em;
+  }
+}
+
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .navbar.navbar-light {
+    padding-inline: 2.8vw !important;
+  }
+
+  .navbar-light .site-brand {
+    flex-shrink: 0;
+    gap: 0.6rem;
+  }
+
+  .navbar-light .site-brand__name {
+    font-size: calc(1rem + (100vw - 62rem) * 0.035);
+  }
+
+  .navbar-light .navbar-nav .nav-link {
+    padding-inline: 0.65rem;
+  }
+}
+
+/* The decorative hat is sized with the brand text on narrow screens. */
+.site-brand__santa-hat {
+  position: relative;
+  display: inline-block;
+  width: 1.52em;
+  height: 1.12em;
+  margin-inline-start: 0.2em;
+  vertical-align: -0.18em;
+  transform: rotate(12deg);
+  transform-origin: 38% 80%;
+  filter: drop-shadow(0 0.08em 0.1em rgba(0, 0, 0, 0.55));
+}
+
+.site-brand__santa-hat > span {
+  position: absolute;
+  inset: 5% 10% 15% 4%;
+  background: linear-gradient(145deg, #ff6a70, #e51d35 45%, #a60822 85%);
+  clip-path: polygon(0 96%, 10% 62%, 25% 32%, 43% 12%, 58% 3%, 71% 5%, 83% 15%, 93% 36%, 100% 61%, 80% 65%, 68% 43%, 62% 58%, 64% 96%);
+}
+
+.site-brand__santa-hat::before,
+.site-brand__santa-hat::after {
+  content: "";
+  position: absolute;
+  background: linear-gradient(145deg, #fff 35%, #e8eaf3 72%, #c4cadc);
+}
+
+.site-brand__santa-hat::before {
+  inset: 40% 1% auto auto;
+  z-index: 1;
+  width: 27%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.site-brand__santa-hat::after {
+  inset: auto 33% 3% 0;
+  height: 28%;
+  border-radius: 999px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html:not(.intro-active):not(.intro-revealing) .site-brand__santa-hat {
+    animation: brand-hat-sway 2.6s ease-in-out;
+    transition: transform 0.25s ease-out;
+  }
+
+  .site-brand:hover .site-brand__santa-hat,
+  .site-brand:focus-visible .site-brand__santa-hat {
+    transform: rotate(-6deg);
+  }
+}
+
+@keyframes brand-hat-sway {
+  0%, 100% { transform: rotate(12deg); }
+  24% { transform: translateY(-0.1em) rotate(-14deg); }
+  47% { transform: rotate(21deg); }
+  68% { transform: translateY(-0.05em) rotate(-4deg); }
+  84% { transform: rotate(16deg); }
 }
 
 .navbar-light .navbar-toggler {
