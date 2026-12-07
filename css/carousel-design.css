@@ -1,5 +1,10 @@
 /* Full-bleed photo carousel with a dark reading area. */
 .carousel-redesign {
+  --carousel-control-bg: #18151d;
+  --carousel-control-hover: #2a2430;
+  --carousel-control-border: #817788;
+  --carousel-control-text: #fff5f7;
+  --carousel-focus: #f1a8ba;
   position: relative;
   background: #09070c;
   border-bottom: 2px solid #ff2448;
@@ -76,16 +81,29 @@ body.home-page .carousel-redesign .fight-slide p {
   min-height: 44px;
 }
 .carousel-redesign .fight-slide .btn-danger {
-  background: linear-gradient(135deg, #ff3158, #c90d3a 75%);
-  border-color: #ff3158;
-  color: #fff;
-  box-shadow: 0 8px 26px #e3114050, inset 0 1px 0 #ffffff35;
+  background: linear-gradient(135deg, #541b2d, #310e1c 75%);
+  border: 1px solid #a66176;
+  color: var(--carousel-control-text);
+  box-shadow: 0 8px 22px #13070d99;
+}
+.carousel-redesign .fight-slide .btn-danger:is(:hover, :focus-visible) {
+  background: linear-gradient(135deg, #683046, #411525 75%);
+  border-color: #ce8ca0;
 }
 .carousel-redesign .fight-slide .btn-light,
-.carousel-redesign .fight-slide .btn-outline-light {
-  background: transparent;
-  border: 1px solid #ffb0bf80;
-  color: #fff5f7;
+.carousel-redesign .fight-slide .btn-outline-light,
+body.home-page .carousel-redesign .carousel-follow a,
+.carousel-redesign .carousel-motion-toggle {
+  background: var(--carousel-control-bg);
+  border: 1px solid var(--carousel-control-border);
+  color: var(--carousel-control-text);
+}
+.carousel-redesign .fight-slide :is(.btn-light, .btn-outline-light):is(:hover, :focus-visible),
+body.home-page .carousel-redesign .carousel-follow a:is(:hover, :focus-visible),
+.carousel-redesign .carousel-motion-toggle:is(:hover, :focus-visible) {
+  background: var(--carousel-control-hover);
+  border-color: #b7a5bb;
+  color: var(--carousel-control-text);
 }
 .carousel-redesign .fight-slide .carousel-follow {
   justify-content: flex-start !important;
@@ -139,32 +157,33 @@ body.home-page .carousel-redesign .fight-slide__visual > img {
   width: 20px !important;
   height: 4px !important;
   border-radius: 0 !important;
-  background: #f2dfe5b0 !important;
+  box-sizing: border-box;
+  background: #433644 !important;
+  border: 1px solid #8d7d8e;
 }
 .carousel-redesign .owl-dots .owl-dot.active span {
-  background: #ff3158 !important;
+  background: #683046 !important;
+  border-color: #cf8ba2;
   width: 38px !important;
-  box-shadow: 0 0 14px #ff315899;
+  box-shadow: 0 0 12px #68304680;
 }
 .carousel-redesign .header-carousel .owl-nav {
   display: none !important;
 }
 .carousel-motion-toggle {
   position: absolute;
+  z-index: 2;
   right: clamp(1rem, 4vw, 4rem);
   bottom: 18px;
   min-height: 38px;
   padding: 0.4rem 1rem;
-  background: #0c0812ed;
-  color: #fff;
-  border: 1px solid #ff718978;
-  box-shadow: 0 4px 20px #0008, 0 0 18px #ed164522;
+  box-shadow: 0 4px 20px #0008;
   border-radius: 3px;
   font-size: 0.75rem;
 }
 .carousel-redesign button:focus-visible,
 .carousel-redesign a:focus-visible {
-  outline: 2px solid #ff3158;
+  outline: 2px solid var(--carousel-focus);
   outline-offset: 3px;
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -177,7 +196,7 @@ body.home-page .carousel-redesign .fight-slide__visual > img {
   .carousel-redesign .owl-item.active .fight-slide__copy p { animation-delay: 120ms; }
   .carousel-redesign .owl-item.active .hero-actions { animation-delay: 240ms; }
   .carousel-redesign .btn { transition: transform 200ms ease, box-shadow 200ms ease; }
-  .carousel-redesign .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px #ff315866; }
+  .carousel-redesign .btn:hover { transform: translateY(-2px); box-shadow: 0 8px 24px #0a060caa; }
 }
 @keyframes fight-image {
   from { transform: scale(1.065); }
@@ -239,14 +258,6 @@ body.home-page .carousel-redesign .fight-slide__visual > img {
   transform-origin: left center;
 }
 
-.carousel-redesign .owl-dots .owl-dot.active span {
-  box-shadow: 0 0 16px #ff315899;
-}
-
-.carousel-redesign .fight-slide .btn-danger {
-  box-shadow: 0 8px 26px #e3114050, inset 0 1px 0 #ffffff35;
-}
-
 @keyframes fight-breathe {
   from { transform: scale(1); }
   to { transform: scale(1.055); }
@@ -263,8 +274,8 @@ body.home-page .carousel-redesign .fight-slide__visual > img {
 }
 
 @keyframes fight-cta-breathe {
-  0%, 100% { box-shadow: 0 8px 24px #a91d3029; }
-  50% { box-shadow: 0 10px 32px #ff315888, inset 0 1px 0 #ffffff45; }
+  0%, 100% { box-shadow: 0 8px 22px #13070d99; }
+  50% { box-shadow: 0 10px 26px #53203580, inset 0 1px 0 #ffffff1a; }
 }
 
 @media (max-width: 767.98px) {
@@ -273,5 +284,13 @@ body.home-page .carousel-redesign .fight-slide__visual > img {
   }
   .fight-slide__copy {
     padding: clamp(13rem, 36vh, 15rem) 1.35rem 5.25rem;
+  }
+  .carousel-redesign .header-carousel .owl-dots {
+    bottom: 42px !important;
+  }
+  .carousel-motion-toggle {
+    left: calc(clamp(1.5rem, 7vw, 8rem) + 8rem);
+    right: auto;
+    bottom: 36px;
   }
 }
