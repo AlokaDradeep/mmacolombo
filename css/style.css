@@ -7307,7 +7307,6 @@ body.home-page .faq-section .faq-card .accordion-body {
   isolation: isolate;
   min-width: 0;
   max-width: calc(100% - 58px);
-  overflow: hidden;
   padding: 0.28rem 0.7rem 0.28rem 0.25rem;
   border-radius: 0.85rem;
   transition: background 0.3s ease, transform 0.3s ease;
@@ -7387,14 +7386,19 @@ body.home-page .faq-section .faq-card .accordion-body {
   }
 }
 
-/* The decorative hat is sized with the brand text on narrow screens. */
-.site-brand__santa-hat {
+/* Anchor the brim over the last O without adding width to the name. */
+.site-brand__hat-anchor {
   position: relative;
-  display: inline-block;
-  width: 1.52em;
-  height: 1.12em;
-  margin-inline-start: 0.2em;
-  vertical-align: -0.18em;
+}
+
+.site-brand__santa-hat {
+  position: absolute;
+  left: 50%;
+  bottom: 83%;
+  width: 1.38em;
+  height: 1.02em;
+  margin-left: -0.46em;
+  pointer-events: none;
   transform: rotate(12deg);
   transform-origin: 38% 80%;
   filter: drop-shadow(0 0.08em 0.1em rgba(0, 0, 0, 0.55));
