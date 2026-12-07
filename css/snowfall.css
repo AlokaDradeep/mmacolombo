@@ -10,43 +10,12 @@
     user-select: none;
 }
 
-.mma-snow-toggle {
-    position: fixed;
-    left: max(1rem, env(safe-area-inset-left));
-    bottom: max(1rem, env(safe-area-inset-bottom));
-    z-index: 1041;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-    padding: 0.6rem 0.85rem;
-    min-height: 44px;
-    border: 1px solid rgba(255, 255, 255, 0.3);
-    border-radius: 999px;
-    background: rgba(9, 10, 12, 0.9);
-    color: #fff;
-    font: 500 0.875rem/1.2 system-ui, sans-serif;
-    cursor: pointer;
-    box-shadow: 0 3px 16px rgba(0, 0, 0, 0.2);
-}
-
-.mma-snow-toggle:hover {
-    background: #202126;
-    border-color: rgba(255, 255, 255, 0.6);
-}
-
-.mma-snow-toggle:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: 4px;
-}
-
-.mma-snowfall[hidden],
-.mma-snow-toggle[hidden] {
+.mma-snowfall[hidden] {
     display: none !important;
 }
 
 @media print {
-    .mma-snowfall,
-    .mma-snow-toggle {
+    .mma-snowfall {
         display: none !important;
     }
 }

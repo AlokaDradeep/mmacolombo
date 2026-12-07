@@ -92,15 +92,13 @@ body.home-page .carousel-redesign .fight-slide p {
 }
 .carousel-redesign .fight-slide .btn-light,
 .carousel-redesign .fight-slide .btn-outline-light,
-body.home-page .carousel-redesign .carousel-follow a,
-.carousel-redesign .carousel-motion-toggle {
+body.home-page .carousel-redesign .carousel-follow a {
   background: var(--carousel-control-bg);
   border: 1px solid var(--carousel-control-border);
   color: var(--carousel-control-text);
 }
 .carousel-redesign .fight-slide :is(.btn-light, .btn-outline-light):is(:hover, :focus-visible),
-body.home-page .carousel-redesign .carousel-follow a:is(:hover, :focus-visible),
-.carousel-redesign .carousel-motion-toggle:is(:hover, :focus-visible) {
+body.home-page .carousel-redesign .carousel-follow a:is(:hover, :focus-visible) {
   background: var(--carousel-control-hover);
   border-color: #b7a5bb;
   color: var(--carousel-control-text);
@@ -169,17 +167,6 @@ body.home-page .carousel-redesign .fight-slide__visual > img {
 }
 .carousel-redesign .header-carousel .owl-nav {
   display: none !important;
-}
-.carousel-motion-toggle {
-  position: absolute;
-  z-index: 2;
-  right: clamp(1rem, 4vw, 4rem);
-  bottom: 18px;
-  min-height: 38px;
-  padding: 0.4rem 1rem;
-  box-shadow: 0 4px 20px #0008;
-  border-radius: 3px;
-  font-size: 0.75rem;
 }
 .carousel-redesign button:focus-visible,
 .carousel-redesign a:focus-visible {
@@ -287,10 +274,5 @@ body.home-page .carousel-redesign .fight-slide__visual > img {
   }
   .carousel-redesign .header-carousel .owl-dots {
     bottom: 42px !important;
-  }
-  .carousel-motion-toggle {
-    left: calc(clamp(1.5rem, 7vw, 8rem) + 8rem);
-    right: auto;
-    bottom: 36px;
   }
 }
