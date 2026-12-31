@@ -1,0 +1,50 @@
+/* Warm red accents for the Wing Chun page. */
+.wing-chun-page {
+  --wing-red: #e6291b;
+  --wing-red-text: #ff5540;
+  --wing-red-button: #bc2519;
+}
+
+.wing-chun-page #spinner.home-intro {
+  background: radial-gradient(ellipse at 50% 42%, #3c0f09 0%, #160806 42%, #070707 75%);
+}
+
+.wing-chun-page .home-intro__ring {
+  border-color: #e6291b55;
+  border-top-color: var(--wing-red);
+  border-bottom-color: var(--wing-red);
+  box-shadow: 0 0 60px #e6291b33, inset 0 0 40px #e6291b22;
+}
+
+.wing-chun-page .home-intro__eyebrow,
+.wing-chun-page .home-intro__title span {
+  color: var(--wing-red-text);
+}
+
+.wing-chun-page .home-intro__tagline {
+  color: #ddd5ce;
+}
+
+.wing-chun-page .home-intro__line {
+  background: var(--wing-red);
+  box-shadow: 0 0 16px #e6291b80;
+}
+
+body.wing-chun-page:not(.home-page) .page-hero::before {
+  background: linear-gradient(135deg, #080808e8, #540f08bd);
+}
+
+body.wing-chun-page:not(.home-page) .hero-kicker,
+body.wing-chun-page:not(.home-page) .eyebrow {
+  color: var(--wing-red-text) !important;
+}
+
+.wing-chun-page .btn.btn-danger {
+  background: var(--wing-red-button);
+  color: #fff;
+}
+
+.wing-chun-page .btn.btn-danger:is(:hover, :focus-visible) {
+  background: #a51d13;
+  color: #fff;
+}
